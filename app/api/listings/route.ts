@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createServerDb } from '@/lib/db/server';
+import { createAdminClient } from '@/lib/db/admin';
 import { z } from 'zod';
 import { calculatePlatformFee, getResalePriceBounds } from '@/lib/config/pricing';
 import { queryMarketplace } from '@/lib/listings/public';
@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const supabase = createServerSupabaseClient();
+  const supabase = createServerDb();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
 

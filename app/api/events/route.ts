@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { lazySync, getSettings } from '@/lib/events/server';
 import { isDiscoverable } from '@/lib/events/lifecycle';
 

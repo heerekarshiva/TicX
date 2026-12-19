@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createServerDb } from '@/lib/db/server';
+import { createAdminClient } from '@/lib/db/admin';
 import { verifyCheckoutSignature } from '@/lib/providers/razorpay';
 import { settleRazorpayOrder } from '@/lib/payments/settle';
 
 // Called by the browser right after Razorpay Checkout succeeds. The signature is checked, then the payment is
 // re-verified with Razorpay's API before the order is marked paid (the browser's word alone is never enough).
 export async function POST(req: NextRequest) {
-  const supabase = createServerSupabaseClient();
+  const supabase = createServerDb();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
   const b: any = await req.json().catch(() => ({}));

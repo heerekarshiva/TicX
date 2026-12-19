@@ -175,7 +175,7 @@ export default function SellTicketPage() {
     }
   }
 
-  // Saves the ticket to Supabase and auto-approves it — the manual review /
+  // Saves the ticket and auto-approves it — the manual review /
   // verification pipeline step has been removed, so this goes straight from
   // "screenshot + link" to eligible-for-listing.
   async function submitTicket(uploadedFile: { filePath: string; fileHash: string }) {

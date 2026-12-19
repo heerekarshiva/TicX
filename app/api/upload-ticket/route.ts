@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createServerDb } from '@/lib/db/server';
+import { createAdminClient } from '@/lib/db/admin';
 import { createHash, randomUUID } from 'crypto';
 
 const MAX_SIZE_BYTES = 10 * 1024 * 1024;
@@ -23,7 +23,7 @@ const BUCKET = 'ticket-uploads';
  * cross-checks on top of this for that harder case.
  */
 export async function POST(req: NextRequest) {
-  const supabase = createServerSupabaseClient();
+  const supabase = createServerDb();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
 
@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
     .upload(path, buffer, { contentType: file.type, upsert: false });
 
   if (uploadError) {
-    console.error('[upload-ticket] Supabase storage upload failed:', uploadError.message);
+    console.error('[upload-ticket] storage upload failed:', uploadError.message);
     return NextResponse.json({ error: 'Could not store the file. Please try again.' }, { status: 500 });
   }
 

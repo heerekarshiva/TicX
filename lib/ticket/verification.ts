@@ -1,7 +1,7 @@
 import 'server-only';
 import { getMovieProvider } from '@/lib/providers/movie-provider';
 import { computeTicketFingerprint } from '@/lib/ticket/fingerprint';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import type { VerificationPipelineResult, VerificationStepResult } from '@/types';
 
 export interface RawTicketSubmission {

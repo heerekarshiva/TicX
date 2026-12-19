@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { JsonLd } from '@/components/JsonLd';
 import { pageMeta, NOINDEX } from '@/lib/seo';
 import { abs } from '@/lib/site';

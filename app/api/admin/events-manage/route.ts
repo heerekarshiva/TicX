@@ -13,8 +13,8 @@ export async function GET() {
   const rc: Record<string, number> = {}, cc: Record<string, number> = {};
   for (const r of regs ?? []) rc[r.event_id] = (rc[r.event_id] ?? 0) + 1;
   for (const c of cis ?? []) cc[c.event_id] = (cc[c.event_id] ?? 0) + 1;
-  const { data: list } = await a.auth.admin.listUsers({ page: 1, perPage: 1000 });
-  const emails = new Map((list?.users ?? []).map(u => [u.id, u.email ?? '']));
+  const { data: plist } = await a.from('profiles').select('id, email');
+  const emails = new Map((plist ?? []).map(u => [u.id, u.email ?? '']));
   return json({ events: (evs ?? []).map(e => ({ ...withEffective(e), organizer_account_email: emails.get(e.created_by) ?? '', registrations: rc[e.id] ?? 0, checkIns: cc[e.id] ?? 0 })) });
 }
 

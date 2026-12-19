@@ -6,7 +6,6 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmptyState } from '@/components/EmptyState';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { createClient } from '@/lib/supabase/client';
 
 interface MyListing {
   id: string;
@@ -24,18 +23,7 @@ export default function MyListingsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const supabase = createClient();
-    (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return;
-      const { data } = await supabase
-        .from('ticket_listings')
-        .select('id, resale_price, status, created_at, tickets(seat_label, original_price)')
-        .eq('seller_id', user.id)
-        .order('created_at', { ascending: false });
-      setListings((data as any) ?? []);
-      setLoading(false);
-    })();
+    fetch('/api/my-listings').then(r => r.ok ? r.json() : { items: [] }).then(j => setListings(j.items ?? [])).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
   return (

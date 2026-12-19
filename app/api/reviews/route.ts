@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createServerDb } from '@/lib/db/server';
+import { createAdminClient } from '@/lib/db/admin';
 import { checkMessage } from '@/lib/chat/moderation';
 
 const reviewSchema = z.object({
@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ average, count: rows.length, reviews: rows });
   }
   if (orderId) {
-    const supabase = createServerSupabaseClient();
+    const supabase = createServerDb();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
     const { data } = await admin.from('reviews').select('rating, comment').eq('order_id', orderId).eq('reviewer_id', user.id).maybeSingle();
@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
 // The buyer can review the seller at any time once the order is paid. When the
 // review is saved, the buyer/seller chat for that listing is deleted.
 export async function POST(req: NextRequest) {
-  const supabase = createServerSupabaseClient();
+  const supabase = createServerDb();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
 

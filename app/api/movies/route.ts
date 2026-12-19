@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 
 // Movie autocomplete for the sell form. Returns existing movies (with their
 // saved poster + language) so a second seller of the same movie can reuse the

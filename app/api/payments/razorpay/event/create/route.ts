@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { requireUser, sameOrigin, limited, fail, json } from '@/lib/events/server';
 import { createRazorpayOrder, razorpayConfigured, razorpayKeyId } from '@/lib/providers/razorpay';
 import { settleRazorpayEventRegistration } from '@/lib/payments/event-settle';

@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { createClient } from '@/lib/supabase/client';
 import { AdminShell } from '@/components/events/AdminShell';
 
 const tiles: [string, string][] = [
@@ -19,11 +18,7 @@ export default function AdminDashboard() {
   const [reports, setReports] = useState<any[]>([]);
   useEffect(() => {
     fetch('/api/admin/event-stats').then(async r => { const j = await r.json(); r.ok ? setStats(j) : setErr(j.error); });
-    const supabase = createClient();
-    (async () => {
-      const { data: t } = await supabase.from('tickets').select('*').eq('status', 'VERIFYING').limit(20); setPendingTickets(t ?? []);
-      const { data: r } = await supabase.from('reports').select('*').eq('status', 'OPEN').limit(20); setReports(r ?? []);
-    })();
+    fetch('/api/admin/queue').then(r => r.ok ? r.json() : null).then(j => { if (j) { setPendingTickets(j.tickets ?? []); setReports(j.reports ?? []); } }).catch(() => {});
   }, []);
 
   return (

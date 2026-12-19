@@ -1,5 +1,5 @@
 import 'server-only';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import {
   findRazorpayOrdersByReceipt, getRazorpayOrder, listRazorpayOrderPayments,
   captureRazorpayPayment, refundRazorpayPayment, type RazorpayPayment

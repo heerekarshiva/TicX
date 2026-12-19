@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { authed, optionalUserId, json, fail, readBody, rateLimit, getSetting, shapeProducts, ensureCollege } from '@/lib/campus/server';
 import { productPatch } from '@/lib/campus/schemas';
 import { publicTextHasContactInfo } from '@/lib/campus/spam';

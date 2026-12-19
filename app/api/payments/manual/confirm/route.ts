@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { manualPaymentsEnabled } from '@/lib/payments/mode';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createServerDb } from '@/lib/db/server';
+import { createAdminClient } from '@/lib/db/admin';
 import { manualPaymentConfirmSchema } from '@/lib/validation/schemas';
 
 // Seller's side: "yes, I received this." Only the order's seller may call
@@ -12,7 +12,7 @@ import { manualPaymentConfirmSchema } from '@/lib/validation/schemas';
 // a manually confirmed UPI transfer.
 export async function POST(req: NextRequest) {
   if (!manualPaymentsEnabled()) return NextResponse.json({ error: 'Not available.' }, { status: 404 });
-  const supabase = createServerSupabaseClient();
+  const supabase = createServerDb();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
 

@@ -5,7 +5,6 @@ import { Navbar } from '@/components/Navbar';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmptyState } from '@/components/EmptyState';
 import { Card } from '@/components/ui/Card';
-import { createClient } from '@/lib/supabase/client';
 
 interface Notification { id: string; title: string; body: string | null; type: string; read: boolean; created_at: string; }
 
@@ -14,14 +13,7 @@ export default function NotificationsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const supabase = createClient();
-    (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return;
-      const { data } = await supabase.from('notifications').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(50);
-      setItems(data ?? []);
-      setLoading(false);
-    })();
+    fetch('/api/notifications').then(r => r.ok ? r.json() : { items: [] }).then(j => setItems(j.items ?? [])).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
   return (

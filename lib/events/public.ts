@@ -1,5 +1,5 @@
 import 'server-only';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { effectiveStatus, isDiscoverable } from './lifecycle';
 
 // Server-side reads for PUBLIC event pages (SSR / sitemap). Mirrors the public API routes:

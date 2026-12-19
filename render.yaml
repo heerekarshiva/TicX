@@ -14,9 +14,18 @@ services:
       - { key: NODE_VERSION, value: 20 }
       - { key: APP_ENV, value: production }
       - { key: NEXT_PUBLIC_APP_URL, sync: false }
-      - { key: NEXT_PUBLIC_SUPABASE_URL, sync: false }
-      - { key: NEXT_PUBLIC_SUPABASE_ANON_KEY, sync: false }
-      - { key: SUPABASE_SERVICE_ROLE_KEY, sync: false }
+      - { key: DATABASE_URL, sync: false }
+      - { key: NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, sync: false }
+      - { key: CLERK_SECRET_KEY, sync: false }
+      - { key: CLERK_WEBHOOK_SIGNING_SECRET, sync: false }
+      - { key: NEXT_PUBLIC_CLERK_SIGN_IN_URL, value: /login }
+      - { key: NEXT_PUBLIC_CLERK_SIGN_UP_URL, value: /signup }
+      - { key: NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL, value: /home }
+      - { key: NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL, value: /home }
+      - { key: BLOB_READ_WRITE_TOKEN, sync: false }
+      - { key: NEXT_PUBLIC_BLOB_BASE_URL, sync: false }
+      - { key: RESEND_API_KEY, sync: false }
+      - { key: EMAIL_FROM, sync: false }
       - { key: CRON_SECRET, sync: false }
       - { key: PAYMENT_PROVIDER, value: razorpay }
       - { key: RAZORPAY_KEY_ID, sync: false }

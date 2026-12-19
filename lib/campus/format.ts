@@ -13,7 +13,7 @@ export function timeAgo(iso: string): string {
 }
 
 /** Storage path -> public URL. Paths are server-generated; this never accepts arbitrary URLs. */
-export const imageUrl = (path: string) => `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path}`;
+export const imageUrl = (path: string) => `${process.env.NEXT_PUBLIC_BLOB_BASE_URL}/${BUCKET}/${path}`;
 
 export const discountPct = (sell: number, orig?: number | null) => (orig && orig > sell ? Math.round(((orig - sell) / orig) * 100) : 0);
 

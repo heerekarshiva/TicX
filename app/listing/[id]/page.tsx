@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/Button';
 import { PriceBreakdown } from '@/components/PriceBreakdown';
 import { ConsentModal } from '@/components/ConsentModal';
 import { ChatThread } from '@/components/ChatThread';
-import { createClient } from '@/lib/supabase/client';
 import { formatTime12h } from '@/lib/utils';
 
 interface ListingDetail {
@@ -44,7 +43,7 @@ export default function ListingDetailPage() {
 
   useEffect(() => {
     fetch(`/api/listings/${id}`).then(r => r.json()).then(d => setListing(d.listing ?? null)).catch(() => setListing(null));
-    createClient().auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null));
+    fetch('/api/me').then(r => r.ok ? r.json() : null).then(j => setUserId(j?.id ?? null)).catch(() => setUserId(null));
   }, [id]);
 
   async function confirmPurchase() {

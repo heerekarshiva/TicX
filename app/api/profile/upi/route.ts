@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { createServerDb } from '@/lib/db/server';
 import { upiIdSchema } from '@/lib/validation/schemas';
 
 // Lets a seller save THEIR OWN UPI ID to receive manual payments. Runs on
 // the RLS-scoped client (not the admin client) so a user can only ever
 // update their own profile row.
 export async function POST(req: NextRequest) {
-  const supabase = createServerSupabaseClient();
+  const supabase = createServerDb();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
 

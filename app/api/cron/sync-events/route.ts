@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { retryOpenRefunds } from '@/lib/payments/settle';
 
 // Call every minute from any scheduler (Render cron job, GitHub Actions, cron-job.org):

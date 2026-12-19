@@ -1,8 +1,8 @@
 import 'server-only';
 import { NextRequest, NextResponse } from 'next/server';
 import { randomBytes } from 'crypto';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createServerDb } from '@/lib/db/server';
+import { createAdminClient } from '@/lib/db/admin';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { effectiveStatus, DEFAULT_CUTOFF_MINUTES } from './lifecycle';
 
@@ -39,7 +39,7 @@ export function limited(req: NextRequest, bucket: string, userId: string | null,
 }
 
 export async function requireUser() {
-  const { data: { user } } = await createServerSupabaseClient().auth.getUser();
+  const { data: { user } } = await createServerDb().auth.getUser();
   return user;
 }
 

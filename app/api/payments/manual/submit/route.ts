@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { manualPaymentsEnabled } from '@/lib/payments/mode';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createServerDb } from '@/lib/db/server';
+import { createAdminClient } from '@/lib/db/admin';
 import { manualPaymentSubmitSchema } from '@/lib/validation/schemas';
 
 // Buyer's side of the manual-UPI flow: "I paid, here's my UTR/reference
@@ -11,7 +11,7 @@ import { manualPaymentSubmitSchema } from '@/lib/validation/schemas';
 // there's no real payment gateway wired in; it is not a substitute for one.
 export async function POST(req: NextRequest) {
   if (!manualPaymentsEnabled()) return NextResponse.json({ error: 'Not available.' }, { status: 404 });
-  const supabase = createServerSupabaseClient();
+  const supabase = createServerDb();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
 

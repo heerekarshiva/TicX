@@ -198,3 +198,5 @@ demonstrate row-locking under genuine concurrency).
 - [ ] Legal review of the consent/terms text in `ConsentModal.tsx`
 #   T i c X  
  
+---
+**Backend:** this app now runs on Neon Postgres + Clerk + Vercel Blob. See `NEON_CLERK_SETUP.md` (older docs that mention Supabase are historical).

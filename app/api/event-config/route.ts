@@ -1,4 +1,4 @@
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { getSettings, json } from '@/lib/events/server';
 
 // Public configuration that drives the organizer form: everything the admin

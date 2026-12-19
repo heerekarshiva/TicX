@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 import { z } from 'zod';
-import { requireAdmin } from '@/lib/supabase/require-admin';
+import { requireAdmin } from '@/lib/db/require-admin';
 import { json, fail, shapeProducts, expireStalePromotions } from '@/lib/campus/server';
 import { clean } from '@/lib/campus/schemas';
 
@@ -10,7 +10,7 @@ const uuid = z.string().uuid();
 const txt = (max: number) => z.string().transform(clean).pipe(z.string().max(max));
 const note = txt(300).optional();
 
-// Every request re-verifies profiles.role = 'admin' server-side (lib/supabase/require-admin.ts). Admin identity is
+// Every request re-verifies profiles.role = 'admin' server-side (lib/db/require-admin.ts). Admin identity is
 // never taken from the request body. All mutations below are explicit, schema-validated actions.
 async function gate() {
   const g = await requireAdmin();

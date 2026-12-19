@@ -1,4 +1,4 @@
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { requireUser, fail, json } from '@/lib/events/server';
 import { effectiveStatus, PAYMENT_LABEL } from '@/lib/events/lifecycle';
 

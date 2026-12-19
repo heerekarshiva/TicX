@@ -12,10 +12,10 @@ export async function GET() {
   const eventsBy: Record<string, number> = {}, regsBy: Record<string, number> = {};
   for (const e of evs ?? []) eventsBy[e.created_by] = (eventsBy[e.created_by] ?? 0) + 1;
   for (const r of regs ?? []) { const o = evOwner.get(r.event_id); if (o) regsBy[o] = (regsBy[o] ?? 0) + 1; }
-  // Emails live in auth.users (service role only).
+  // Emails come from Clerk via the synced profiles table.
   const emails = new Map<string, string>();
-  const { data: list } = await a.auth.admin.listUsers({ page: 1, perPage: 1000 });
-  for (const u of list?.users ?? []) emails.set(u.id, u.email ?? '');
+  const { data: plist } = await a.from('profiles').select('id, email');
+  for (const u of plist ?? []) emails.set(u.id, u.email ?? '');
   return json({ items: (orgs ?? []).map((o: any) => ({ userId: o.user_id, name: o.display_name || o.profiles?.full_name || '—', email: emails.get(o.user_id) ?? '', status: o.status, organization: o.organization, suspendedReason: o.suspended_reason, createdAt: o.created_at, events: eventsBy[o.user_id] ?? 0, registrations: regsBy[o.user_id] ?? 0 })) });
 }
 

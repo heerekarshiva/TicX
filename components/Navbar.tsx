@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Menu, X, Bell, User, Search } from 'lucide-react';
 import { Logo } from './Logo';
-import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '@clerk/nextjs';
 
 type NavLink = { href: string; label: string; newTab?: boolean };
 // Opens in a NEW TAB per spec. The label/visibility are admin-controlled (platform settings).
@@ -36,19 +36,8 @@ const authedLinks: NavLink[] = [
  * the browser, while crawlers and first paint get the public navigation.
  */
 export function Navbar({ authed: authedProp }: { authed?: boolean }) {
-  const [clientAuthed, setClientAuthed] = useState(false);
-  useEffect(() => {
-    if (authedProp !== undefined) return;
-    let unsub: (() => void) | undefined;
-    try {
-      const sb = createClient();
-      sb.auth.getSession().then(({ data }) => setClientAuthed(!!data.session)).catch(() => {});
-      const { data } = sb.auth.onAuthStateChange((_e, session) => setClientAuthed(!!session));
-      unsub = () => data.subscription.unsubscribe();
-    } catch { /* Supabase not configured: stay in public mode */ }
-    return () => unsub?.();
-  }, [authedProp]);
-  const authed = authedProp ?? clientAuthed;
+  const { isSignedIn } = useAuth();
+  const authed = authedProp ?? !!isSignedIn;
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const router = useRouter();

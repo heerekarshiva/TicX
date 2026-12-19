@@ -1,4 +1,4 @@
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { json, fail, PUBLIC_CACHE } from '@/lib/campus/server';
 
 export const dynamic = 'force-dynamic';

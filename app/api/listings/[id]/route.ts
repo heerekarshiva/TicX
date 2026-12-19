@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 
 // Single listing for the detail page. Admin client for the same reason as the
 // browse route (the view joins rows the buyer can't read under RLS).

@@ -39,7 +39,7 @@ export const otpSchema = z.object({
   otp: z.string().length(8, 'Enter the 8-digit code')
 });
 
-// Used to verify a phone OTP: the code itself (checked by Supabase Auth)
+// Used to verify a phone OTP: the code itself (checked server-side against its hash)
 // plus the phone number being verified, so it can be saved once the code
 // checks out.
 export const verifyPhoneOtpSchema = otpSchema.merge(phoneSchema);

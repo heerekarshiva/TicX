@@ -1,6 +1,6 @@
 import 'server-only';
 import { z } from 'zod';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { FIELD_TYPES, sanitizeText } from './fields';
 import { zonedToUtc } from './time';
 import { registrationDeadline } from './lifecycle';

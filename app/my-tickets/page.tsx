@@ -5,7 +5,6 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmptyState } from '@/components/EmptyState';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { createClient } from '@/lib/supabase/client';
 
 interface PurchasedOrder {
   id: string;
@@ -21,18 +20,7 @@ export default function MyTicketsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const supabase = createClient();
-    (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return;
-      const { data } = await supabase
-        .from('orders')
-        .select('id, status, ticket_price, total_amount, created_at, ticket_listings(tickets(seat_label))')
-        .eq('buyer_id', user.id)
-        .order('created_at', { ascending: false });
-      setOrders((data as any) ?? []);
-      setLoading(false);
-    })();
+    fetch('/api/my-tickets').then(r => r.ok ? r.json() : { items: [] }).then(j => setOrders(j.items ?? [])).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
   return (

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import ProductClient from './ProductClient';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { pageMeta, NOINDEX } from '@/lib/seo';
 import { imageUrl, inr } from '@/lib/campus/format';
 

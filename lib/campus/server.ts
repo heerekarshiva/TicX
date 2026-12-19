@@ -1,8 +1,8 @@
 import 'server-only';
 import { NextRequest, NextResponse } from 'next/server';
 import type { ZodSchema } from 'zod';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createServerDb } from '@/lib/db/server';
+import { createAdminClient } from '@/lib/db/admin';
 import { checkRateLimitShared } from '@/lib/rate-limit';
 import { clientIp } from '@/lib/client-ip';
 import { imageUrl, shortName } from './format';
@@ -15,12 +15,12 @@ export type Admin = ReturnType<typeof createAdminClient>;
 export interface Authed { user: { id: string; email?: string | null }; admin: Admin; suspended: boolean }
 
 /**
- * Identity ALWAYS comes from the verified session (auth.getUser validates the JWT with Supabase Auth).
+ * Identity ALWAYS comes from the verified session (Clerk session, resolved to the internal profile id).
  * Nothing in a request body is ever trusted as a user/seller id.
  * { write: true } additionally refuses suspended sellers.
  */
 export async function authed(opts: { write?: boolean } = {}): Promise<Authed | NextResponse> {
-  const { data: { user } } = await createServerSupabaseClient().auth.getUser();
+  const { data: { user } } = await createServerDb().auth.getUser();
   if (!user) return fail('Please sign in to continue.', 401);
   const admin = createAdminClient();
   const { data: sp } = await admin.from('marketplace_student_profiles').select('suspended').eq('user_id', user.id).maybeSingle();
@@ -28,7 +28,7 @@ export async function authed(opts: { write?: boolean } = {}): Promise<Authed | N
   return { user: { id: user.id, email: user.email }, admin, suspended: !!sp?.suspended };
 }
 export async function optionalUserId(): Promise<string | null> {
-  try { return (await createServerSupabaseClient().auth.getUser()).data.user?.id ?? null; } catch { return null; }
+  try { return (await createServerDb().auth.getUser()).data.user?.id ?? null; } catch { return null; }
 }
 
 export async function rateLimit(key: string, limit: number, windowMs: number, msg = 'Too many requests. Please slow down and try again shortly.') {

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { SITE, abs } from '@/lib/site';
 import { JsonLd } from '@/components/JsonLd';
+import { ClerkProvider } from '@clerk/nextjs';
 
 const verification: Metadata['verification'] = {};
 if (process.env.GOOGLE_SITE_VERIFICATION) verification.google = process.env.GOOGLE_SITE_VERIFICATION;
@@ -65,11 +66,13 @@ const siteSchema = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN">
-      <body>
-        <JsonLd data={siteSchema} />
-        {children}
-      </body>
-    </html>
+    <ClerkProvider>
+      <html lang="en-IN">
+        <body>
+          <JsonLd data={siteSchema} />
+          {children}
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }

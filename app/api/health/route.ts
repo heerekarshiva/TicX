@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 
 // Liveness + light DB check for Render / uptime monitors.
 export const dynamic = 'force-dynamic';

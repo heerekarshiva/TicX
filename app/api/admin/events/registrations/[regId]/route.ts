@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/supabase/require-admin';
+import { requireAdmin } from '@/lib/db/require-admin';
 import { confirmEventRegSchema } from '@/lib/validation/event-schemas';
 
 // Admin confirms (or rejects) a submitted UTR after checking it against their

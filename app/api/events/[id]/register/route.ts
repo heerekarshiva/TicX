@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { requireUser, sameOrigin, limited, getSettings, fail, json, newToken, newRegCode, notify } from '@/lib/events/server';
 import { effectiveStatus } from '@/lib/events/lifecycle';
 import { validateAnswers, type FieldConfig } from '@/lib/events/fields';

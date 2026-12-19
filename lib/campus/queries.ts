@@ -1,5 +1,5 @@
 import 'server-only';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { PAGE_SIZE } from './constants';
 import { shapeProducts } from './server';
 

@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createServerDb } from '@/lib/db/server';
+import { blobBaseUrl } from '@/lib/db/storage';
+import { createAdminClient } from '@/lib/db/admin';
 import { sellTicketSchema } from '@/lib/validation/schemas';
 import { computeTicketFingerprint } from '@/lib/ticket/fingerprint';
 import { suggestResalePrice, calculatePlatformFee } from '@/lib/config/pricing';
@@ -14,7 +15,7 @@ import { suggestResalePrice, calculatePlatformFee } from '@/lib/config/pricing';
 // listed twice, not a "verification" UX step, and removing it would let one
 // screenshot back multiple live listings at once. If you also want that
 // gone, delete the `existingFile` block and the unique indexes in
-// supabase/schema.sql (uq_tickets_fingerprint_active / uq_tickets_file_hash_active).
+// neon/migrations/0001_init.sql (uq_tickets_fingerprint_active / uq_tickets_file_hash_active).
 
 const submissionSchema = sellTicketSchema.extend({
   filePath: z.string().optional(),
@@ -28,7 +29,7 @@ const esc = (v: string) => v.replace(/[%_\\]/g, m => '\\' + m);
 // them a listing has no title, poster or language on the home page.
 async function ensureShow(admin: Admin, input: z.infer<typeof submissionSchema>) {
   const title = input.movieName.trim();
-  const posterOk = input.posterUrl && input.posterUrl.startsWith(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/movie-posters/`);
+  const posterOk = input.posterUrl && input.posterUrl.startsWith(`${blobBaseUrl()}/movie-posters/`);
   const poster = posterOk ? input.posterUrl! : null;
 
   let { data: movie } = await admin.from('movies').select('id, poster_url').ilike('title', esc(title)).ilike('language', esc(input.language)).maybeSingle();
@@ -72,7 +73,7 @@ async function ensureShow(admin: Admin, input: z.infer<typeof submissionSchema>)
 }
 
 export async function POST(req: NextRequest) {
-  const supabase = createServerSupabaseClient();
+  const supabase = createServerDb();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
 
@@ -111,7 +112,7 @@ export async function POST(req: NextRequest) {
     showId = await ensureShow(admin, input);
   } catch (e) {
     console.error('[verify-ticket] ensureShow failed:', e);
-    return NextResponse.json({ error: 'Could not save the movie details. Make sure migration 0005 has been run in Supabase.' }, { status: 500 });
+    return NextResponse.json({ error: 'Could not save the movie details. Make sure the database migrations have been run on Neon (npm run db:migrate).' }, { status: 500 });
   }
 
   // Auto-approve straight away — status goes directly to VERIFIED, skipping

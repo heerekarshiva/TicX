@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 import { z } from 'zod';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { checkRateLimitShared } from '@/lib/rate-limit';
 import { json, ipKey, optionalUserId } from '@/lib/campus/server';
 

@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 import { json, fail, PUBLIC_CACHE, rateLimit, ipKey } from '@/lib/campus/server';
 import { collegeQuery } from '@/lib/campus/schemas';
 

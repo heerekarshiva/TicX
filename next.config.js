@@ -4,20 +4,22 @@ const isProd = process.env.NODE_ENV === 'production';
 // Content-Security-Policy. Ships as REPORT-ONLY by default so a missed third-party origin can't break
 // the site on day one: deploy, open the browser console on each key page, fix any violations,
 // then set CSP_ENFORCE=true to enforce it.
+const clerkHost = process.env.CLERK_CSP_HOST ? ` ${process.env.CLERK_CSP_HOST}` : ''; // e.g. https://clerk.yourdomain.com once Clerk production is set up
 const csp = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self'",
-  "img-src 'self' data: blob: https://*.supabase.co https://image.tmdb.org https://*.razorpay.com",
+  "img-src 'self' data: blob: https://img.clerk.com https://*.public.blob.vercel-storage.com https://image.tmdb.org https://*.razorpay.com",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
-  `script-src 'self' 'unsafe-inline' https://checkout.razorpay.com${isProd ? '' : " 'unsafe-eval'"}`,
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.razorpay.com https://lumberjack.razorpay.com https://checkout.razorpay.com",
+  `script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://*.clerk.accounts.dev https://challenges.cloudflare.com${clerkHost}${isProd ? '' : " 'unsafe-eval'"}`,
+  `connect-src 'self' https://*.clerk.accounts.dev https://clerk-telemetry.com${clerkHost} https://api.razorpay.com https://lumberjack.razorpay.com https://checkout.razorpay.com`,
   // Razorpay Checkout runs in an iframe served from api.razorpay.com / checkout.razorpay.com.
-  "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com",
+  `frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://challenges.cloudflare.com https://*.clerk.accounts.dev${clerkHost}`,
   "media-src 'self' blob:",
+  "worker-src 'self' blob:",
   'upgrade-insecure-requests'
 ].join('; ');
 
@@ -40,7 +42,8 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
-      { protocol: 'https', hostname: '**.supabase.co' },
+      { protocol: 'https', hostname: 'img.clerk.com' },
+      { protocol: 'https', hostname: '**.public.blob.vercel-storage.com' },
       { protocol: 'https', hostname: 'image.tmdb.org' }
     ]
   },

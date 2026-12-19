@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createServerDb } from '@/lib/db/server';
+import { createAdminClient } from '@/lib/db/admin';
 import { createRazorpayOrder, razorpayConfigured, razorpayKeyId } from '@/lib/providers/razorpay';
 import { checkRateLimitShared } from '@/lib/rate-limit';
 import { planHold } from '@/lib/payments/hold';
@@ -8,7 +8,7 @@ import { settleRazorpayOrder } from '@/lib/payments/settle';
 
 // Buyer clicks "Pay now": we create the Razorpay order from OUR order (amount comes from the DB, never the client).
 export async function POST(req: NextRequest) {
-  const supabase = createServerSupabaseClient();
+  const supabase = createServerDb();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
   if (!razorpayConfigured()) return NextResponse.json({ error: 'Payments are not configured yet.' }, { status: 503 });

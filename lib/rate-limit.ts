@@ -1,5 +1,5 @@
 import 'server-only';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 
 // Minimal in-memory rate limiter. Fine for a single Node instance / demo;
 // a production deployment with multiple instances should back this with

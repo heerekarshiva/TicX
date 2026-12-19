@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/site';
 import { getPublicEvents } from '@/lib/events/public';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/db/admin';
 
 // Regenerated at most once an hour; a DB outage never breaks the sitemap, it just omits events.
 export const revalidate = 900;

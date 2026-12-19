@@ -5,8 +5,8 @@ a real Postgres connection to exercise row locking (`FOR UPDATE`) under
 genuine concurrency — a mocked client can't demonstrate that the lock works.
 
 ## Setup
-1. Apply `supabase/schema.sql` to a local or scratch Supabase project.
-2. Seed one ACTIVE listing (see `supabase/seed.sql`).
+1. Apply `neon/migrations/0001_init.sql` to a local or scratch Neon branch.
+2. Seed one ACTIVE listing (see `neon/seed.sql`).
 3. Create two buyer accounts, A and B.
 
 ## Test
@@ -28,6 +28,6 @@ select * from reserve_listing_for_purchase('<listing-id>', '<user-b-id>', 'test-
   exactly one RESERVED/SOLD row — never a state where both orders exist.
 
 This is guaranteed by the `for update` row lock inside
-`reserve_listing_for_purchase` (see `supabase/schema.sql`): the second
+`reserve_listing_for_purchase` (see `neon/migrations/0001_init.sql`): the second
 transaction blocks until the first commits, then re-reads the now-changed
 `status` and correctly fails, rather than racing on a stale read.

@@ -8,7 +8,7 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
-import { createClient } from '@/lib/supabase/client';
+import { useClerk } from '@clerk/nextjs';
 
 interface Profile {
   full_name: string | null;
@@ -21,6 +21,7 @@ interface Profile {
 
 export default function ProfilePage() {
   const router = useRouter();
+  const { signOut } = useClerk();
   const [email, setEmail] = useState<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [upiId, setUpiId] = useState('');
@@ -30,11 +31,11 @@ export default function ProfilePage() {
   const [upiError, setUpiError] = useState<string | null>(null);
 
   async function loadProfile() {
-    const supabase = createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-    setEmail(user.email ?? null);
-    const { data } = await supabase.from('profiles').select('full_name, phone, phone_verified, created_at, upi_id, upi_payee_name').eq('id', user.id).single();
+    const res = await fetch('/api/me');
+    if (!res.ok) return;
+    const me = await res.json();
+    setEmail(me.email ?? null);
+    const data = me.profile;
     setProfile(data);
     setUpiId(data?.upi_id ?? '');
     setUpiPayeeName(data?.upi_payee_name ?? data?.full_name ?? '');
@@ -65,9 +66,7 @@ export default function ProfilePage() {
   }
 
   async function logout() {
-    await createClient().auth.signOut();
-    router.push('/');
-    router.refresh();
+    await signOut({ redirectUrl: '/' });
   }
 
   return (
